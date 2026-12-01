@@ -98,7 +98,7 @@ if (quoteForm) {
     const phone = document.getElementById('fphone').value;
     const service = document.getElementById('fservice').value;
     const msg = document.getElementById('fmsg').value;
-    const text = encodeURIComponent(`Hola Ronald's Clean, soy ${name} (tel: ${phone}). Quiero cotizar: ${service}. ${msg}`);
+    const text = encodeURIComponent(`Hola TodoLimpio, soy ${name} (tel: ${phone}). Quiero cotizar: ${service}. ${msg}`);
     window.open(`https://api.whatsapp.com/send?phone=573133464644&text=${text}`, '_blank');
   });
 }

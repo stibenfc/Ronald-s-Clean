@@ -91,7 +91,7 @@ header{
   max-width:1180px;margin:0 auto;
 }
 .brand{display:flex;align-items:center;gap:12px;}
-.brand img{height:46px;width:46px;border-radius:12px;object-fit:cover;}
+.brand-mark{height:46px;width:46px;flex:0 0 46px;object-fit:contain;}
 .brand-name{font-family:'Fraunces',serif;font-weight:700;font-size:1.15rem;color:var(--ink);}
 .brand-name span{color:var(--ocean);}
 .nav-links{display:flex;gap:30px;align-items:center;}
@@ -388,7 +388,7 @@ header{
 footer{background:var(--ink);color:rgba(255,255,255,0.7);padding:70px 0 30px;}
 .foot-grid{display:grid;grid-template-columns:1.4fr 0.8fr 0.8fr 1fr;gap:40px;margin-bottom:56px;}
 .foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
-.foot-brand img{height:42px;width:42px;border-radius:10px;}
+.foot-brand-mark{height:42px;width:42px;flex:0 0 42px;object-fit:contain;}
 .foot-brand span{font-family:'Fraunces',serif;font-weight:700;color:var(--white);font-size:1.1rem;}
 .foot-grid p{font-size:0.9rem;line-height:1.6;max-width:280px;}
 .foot-col h5{color:var(--white);font-size:0.9rem;margin-bottom:18px;font-weight:600;letter-spacing:0.02em;}

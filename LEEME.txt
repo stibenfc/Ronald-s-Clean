@@ -1,0 +1,50 @@
+# Actualización de marca y favicon — TodoLimpio
+
+## Estructura del paquete
+- `index.html`, `style.css`, `script.js`: archivos actualizados de la web para esta etapa de marca.
+- `site.webmanifest`: metadatos e iconos de instalación móvil.
+- `assets/`: símbolo de burbujas, logo horizontal y todos los formatos de favicon.
+
+## Cómo ubicarlo en tu proyecto
+Copia el contenido de esta carpeta dentro de la carpeta raíz de tu sitio, manteniendo esta estructura:
+
+```text
+mi-sitio/
+├── index.html
+├── style.css
+├── script.js
+├── site.webmanifest
+├── assets/
+│   ├── todolimpio-icon.svg
+│   ├── logo-horizontal.svg
+│   ├── favicon.svg
+│   ├── favicon.ico
+│   ├── favicon-48.png
+│   ├── favicon-96.png
+│   ├── apple-touch-icon.png
+│   ├── icon-180.png
+│   ├── icon-192.png
+│   └── icon-512.png
+└── images/              (conserva aquí tus fotos y videos originales)
+```
+
+`images/` se conserva como estaba en tu proyecto original. No se incluye en este paquete porque en los archivos adjuntos disponibles para esta revisión solo estaban `index.html`, `style.css` y `script.js`; no recibí la carpeta de fotos y videos. No la borres ni la reemplaces.
+
+## Instalación segura
+1. Haz una copia de seguridad de tu sitio actual.
+2. Reemplaza `index.html`, `style.css` y `script.js` por los de este paquete.
+3. Copia `site.webmanifest` a la raíz.
+4. Copia la carpeta `assets/` completa a la raíz, al mismo nivel que `index.html`.
+5. Conserva la carpeta `images/` original completa, sin renombrar archivos.
+
+## Iconos incluidos
+- `favicon.ico`: fallback clásico multi-resolución (16, 32 y 48 px).
+- `favicon.svg`: vector para navegadores compatibles.
+- `favicon-48.png` y `favicon-96.png`: alternativas PNG.
+- `apple-touch-icon.png`: 180×180 para iOS/iPadOS.
+- `icon-192.png` y `icon-512.png`: iconos del manifest.
+- `todolimpio-icon.svg`: símbolo para encabezado y pie de página.
+- `logo-horizontal.svg`: versión horizontal independiente.
+
+## Alcance de esta etapa
+Se actualiza la marca visible a `TodoLimpio` y se implementa el sistema de favicon independiente del CSS. Se mantienen los datos actuales de teléfono, correo, redes y razón social; esos cambios quedan para la etapa posterior.
