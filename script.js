@@ -10,6 +10,34 @@ const playObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.35 });
 
+// ===== Conexión lenta / ahorro de datos / movimiento reducido: no reproducir solo =====
+const conn = navigator.connection || {};
+const lowData = conn.saveData === true
+  || /^(slow-)?2g$/.test(conn.effectiveType || '')
+  || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function addManualPlay(target) {
+  const vids = target.matches('video') ? [target] : target.querySelectorAll('video');
+  const holder = target.matches('video') ? target.parentElement : target;
+  if (!vids.length) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'v-play';
+  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Reproducir';
+  btn.addEventListener('click', () => {
+    vids.forEach(v => { ensureSrc(v); v.muted = true; v.play().catch(() => {}); });
+    btn.remove();
+  });
+  holder.appendChild(btn);
+}
+
+// En conexión normal: se reproduce al aparecer en pantalla. En conexión lenta: solo al tocar "Reproducir".
+function watchVideo(el) {
+  if (!lowData) { playObserver.observe(el); return; }
+  if (el.closest && el.closest('.g-open')) return; // las tarjetas de galería se abren con un toque (visor)
+  addManualPlay(el);
+}
+
 // ===== Deslizador antes / después (portada y galería) =====
 document.querySelectorAll('.compare').forEach(box => {
   const range = box.querySelector('.compare-range');
@@ -30,7 +58,7 @@ document.querySelectorAll('.compare').forEach(box => {
       if (Math.abs(a.currentTime - b.currentTime) > 0.3) b.currentTime = a.currentTime;
     });
   }
-  playObserver.observe(box);
+  watchVideo(box);
 });
 
 // ===== Galería: filtros por servicio =====
@@ -47,7 +75,7 @@ gFilters.forEach(btn => {
     });
   });
 });
-document.querySelectorAll('.g-media video[data-autoplay]').forEach(v => playObserver.observe(v));
+document.querySelectorAll('video[data-autoplay]').forEach(v => watchVideo(v));
 
 // ===== Galería: ver video en grande =====
 const lb = document.getElementById('lightbox');
