@@ -93,13 +93,13 @@ h1 em,h2 em,h3 em{font-style:normal !important;font-weight:800;font-family:inher
     <div>
       <div class="compare" id="compareBox">
         <video class="compare-layer layer-clean" id="videoAfter"
-               src="images/whatsapp-video-2026-07-02-946-34pm-1.mp4"
-               poster="images/poster-despues.jpg"
+               src="images/motor-despues.mp4"
+               poster="images/poster-motor-despues.jpg"
                muted loop playsinline preload="none" aria-hidden="true"></video>
         <div class="compare-layer layer-dirty" id="dirtyLayer" aria-hidden="true">
           <video id="videoBefore"
-                 src="images/whatsapp-video-2026-07-02-946-34pm.mp4"
-                 poster="images/poster-antes.jpg"
+                 src="images/motor-antes.mp4"
+                 poster="images/poster-motor-antes.jpg"
                  muted loop playsinline preload="none"></video>
         </div>
         <span class="compare-label label-left">Antes</span>
@@ -109,7 +109,7 @@ h1 em,h2 em,h3 em{font-style:normal !important;font-weight:800;font-family:inher
         </div>
         <input type="range" min="0" max="100" value="50" class="compare-range" id="compareRange" aria-label="Deslizar para comparar antes y después del lavado">
       </div>
-      <p class="compare-caption">Desliza para ver el efecto real del lavado profundo</p>
+      <p class="compare-caption">Lavado de motor real: desliza para ver el antes y el después</p>
     </div>
   </div>
 </section>
@@ -348,100 +348,117 @@ h1 em,h2 em,h3 em{font-style:normal !important;font-weight:800;font-family:inher
 
 <!-- ===== GALLERY ===== -->
 <section class="gallery" id="galeria">
+  <div class="gallery-glow" aria-hidden="true"></div>
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">Trabajos reales</p>
       <h2>Así quedan los trabajos de TodoLimpio</h2>
-      <p>Fotos y videos reales de servicios recientes. Toca un video para reproducirlo.</p>
+      <p>Videos y fotos de nuestros servicios. Filtra por tipo de servicio.</p>
     </div>
-    <div class="gallery-grid reveal">
-      <div class="gallery-item span-2">
-        <picture>
-          <source srcset="images/whatsapp-image-2026-07-02-909-07pm-1.webp" type="image/webp">
-          <img src="images/whatsapp-image-2026-07-02-909-07pm-1.jpg" alt="Tenis Nike blancos recién lavados por TodoLimpio" loading="lazy" decoding="async" width="800" height="600">
-        </picture>
-      </div>
-      <div class="gallery-item">
-        <picture>
-          <source srcset="images/whatsapp-image-2026-07-02-909-07pm.webp" type="image/webp">
-          <img src="images/whatsapp-image-2026-07-02-909-07pm.jpg" alt="Detalle de tenis después del lavado" loading="lazy" decoding="async" width="400" height="600">
-        </picture>
-      </div>
-      <div class="gallery-item">
-        <picture>
-          <source srcset="images/whatsapp-image-2026-07-02-909-08pm-1.webp" type="image/webp">
-          <img src="images/whatsapp-image-2026-07-02-909-08pm-1.jpg" alt="Zapatillas Jordan antes y después de la limpieza" loading="lazy" decoding="async" width="400" height="600">
-        </picture>
-      </div>
-      <div class="gallery-item">
-        <picture>
-          <source srcset="images/whatsapp-image-2026-07-02-909-08pm.webp" type="image/webp">
-          <img src="images/whatsapp-image-2026-07-02-909-08pm.jpg" alt="Tenis Under Armour limpios, antes y ahora" loading="lazy" decoding="async" width="400" height="600">
-        </picture>
-      </div>
-      <div class="gallery-item">
-        <picture>
-          <source srcset="images/whatsapp-image-2026-07-02-909-09pm.webp" type="image/webp">
-          <img src="images/whatsapp-image-2026-07-02-909-09pm.jpg" alt="Zapatillas New Balance antes y después del lavado" loading="lazy" decoding="async" width="400" height="600">
-        </picture>
-      </div>
-      <div class="gallery-item">
-        <picture>
-          <source srcset="images/whatsapp-image-2026-07-02-910-02pm.webp" type="image/webp">
-          <img src="images/whatsapp-image-2026-07-02-910-02pm.jpg" alt="Zapatillas listas después del lavado" loading="lazy" decoding="async" width="400" height="600">
-        </picture>
-      </div>
-      <div class="gallery-item video-item span-2">
-        <video class="gallery-video" preload="none" playsinline
-               poster="images/poster-galeria-1.jpg"
-               data-src="images/whatsapp-video-2026-07-02-910-02pm.mp4"></video>
-        <button class="play-badge" aria-label="Reproducir video">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-      </div>
-      <div class="gallery-item video-item">
-        <video class="gallery-video" preload="none" playsinline
-               poster="images/poster-galeria-2.jpg"
-               data-src="images/whatsapp-video-2026-07-02-910-05pm.mp4"></video>
-        <button class="play-badge" aria-label="Reproducir video">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-      </div>
-      <div class="gallery-item video-item">
-        <video class="gallery-video" preload="none" playsinline
-               poster="images/poster-galeria-3.jpg"
-               data-src="images/whatsapp-video-2026-07-02-910-07pm.mp4"></video>
-        <button class="play-badge" aria-label="Reproducir video">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-      </div>
-      <div class="gallery-item video-item">
-        <video class="gallery-video" preload="none" playsinline
-               poster="images/poster-galeria-4.jpg"
-               data-src="images/whatsapp-video-2026-07-02-946-36pm.mp4"></video>
-        <button class="play-badge" aria-label="Reproducir video">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-      </div>
-      <div class="gallery-item video-item">
-        <video class="gallery-video" preload="none" playsinline
-               poster="images/poster-galeria-5.jpg"
-               data-src="images/whatsapp-video-2026-07-07-1145-17am-1.mp4"></video>
-        <button class="play-badge" aria-label="Reproducir video">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-      </div>
-      <div class="gallery-item video-item">
-        <video class="gallery-video" preload="none" playsinline
-               poster="images/poster-galeria-6.jpg"
-               data-src="images/whatsapp-video-2026-07-07-1145-17am.mp4"></video>
-        <button class="play-badge" aria-label="Reproducir video">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-      </div>
+
+    <div class="g-filters reveal" role="tablist" aria-label="Filtrar trabajos por servicio">
+      <button class="g-filter active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+      <button class="g-filter" data-filter="vehiculos" role="tab" aria-selected="false">Vehículos</button>
+      <button class="g-filter" data-filter="salas" role="tab" aria-selected="false">Salas y muebles</button>
+      <button class="g-filter" data-filter="tapetes" role="tab" aria-selected="false">Tapetes y alfombras</button>
+      <button class="g-filter" data-filter="calzado" role="tab" aria-selected="false">Calzado</button>
+    </div>
+
+    <div class="g-grid">
+
+      <!-- Vehículos: brillado, antes/después -->
+      <article class="g-card" data-cat="vehiculos">
+        <div class="g-media">
+          <div class="compare compare--card">
+            <video class="compare-layer layer-clean" data-src="images/brillado-despues.mp4" poster="images/poster-brillado-despues.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <div class="compare-layer layer-dirty" aria-hidden="true">
+              <video data-src="images/brillado-antes.mp4" poster="images/poster-brillado-antes.jpg" muted loop playsinline preload="none"></video>
+            </div>
+            <span class="compare-label label-left">Antes</span>
+            <span class="compare-label label-right">Después</span>
+            <div class="compare-handle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
+            <input type="range" min="0" max="100" value="50" class="compare-range" aria-label="Deslizar para comparar el brillado antes y después">
+          </div>
+        </div>
+        <div class="g-info"><span class="g-tag">Vehículos</span><h3>Brillado y polichado</h3><p>Desliza para comparar</p></div>
+      </article>
+
+      <!-- Vehículos: lavado completo + brillado + tapicería interna -->
+      <article class="g-card" data-cat="vehiculos">
+        <div class="g-media g-open" data-full="images/vehiculo-completo.mp4" data-title="Lavado, brillado y tapicería interna">
+          <video data-src="images/vehiculo-completo.mp4" poster="images/poster-vehiculo-completo.jpg" muted loop playsinline preload="none" data-autoplay></video>
+          <button class="g-expand" aria-label="Ver en grande: lavado, brillado y tapicería interna"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        </div>
+        <div class="g-info"><span class="g-tag">Vehículos</span><h3>Lavado, brillado y tapicería interna</h3><p>Servicio completo</p></div>
+      </article>
+
+      <!-- Salas y muebles -->
+      <article class="g-card" data-cat="salas">
+        <div class="g-media g-open" data-full="images/sala-lavado.mp4" data-title="Lavado de sala">
+          <video data-src="images/sala-lavado.mp4" poster="images/poster-sala-lavado.jpg" muted loop playsinline preload="none" data-autoplay></video>
+          <button class="g-expand" aria-label="Ver en grande: lavado de sala"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        </div>
+        <div class="g-info"><span class="g-tag">Salas y muebles</span><h3>Lavado de sala</h3><p>Inyección y extracción</p></div>
+      </article>
+
+      <!-- Tapetes y alfombras -->
+      <article class="g-card" data-cat="tapetes">
+        <div class="g-media g-open" data-full="images/alfombra-lavado.mp4" data-title="Lavado de alfombra">
+          <video data-src="images/alfombra-lavado.mp4" poster="images/poster-alfombra-lavado.jpg" muted loop playsinline preload="none" data-autoplay></video>
+          <button class="g-expand" aria-label="Ver en grande: lavado de alfombra"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        </div>
+        <div class="g-info"><span class="g-tag">Tapetes y alfombras</span><h3>Lavado de alfombra</h3><p>Lavado en sitio</p></div>
+      </article>
+
+
+      <!-- ===== FOTOS DE EJEMPLO: reemplazar por fotos reales de TodoLimpio cuando las tengas ===== -->
+      <article class="g-card wide" data-cat="vehiculos" style="--ar:3/2">
+        <div class="g-media g-open" data-img="images/tapiceria-techo.webp" data-title="Limpieza de techo">
+          <img src="images/tapiceria-techo.webp" alt="Techo de carro antes y después de la limpieza" loading="lazy" decoding="async">
+          <button class="g-expand" aria-label="Ver en grande: Limpieza de techo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        </div>
+        <div class="g-info"><span class="g-tag">Vehículos</span><h3>Limpieza de techo</h3><p>Antes (izquierda) y después (derecha)</p></div>
+      </article>
+      <article class="g-card wide" data-cat="vehiculos" style="--ar:3/2">
+        <div class="g-media g-open" data-img="images/tapiceria-asiento.webp" data-title="Tapicería de asientos">
+          <img src="images/tapiceria-asiento.webp" alt="Asiento trasero antes y después de la limpieza" loading="lazy" decoding="async">
+          <button class="g-expand" aria-label="Ver en grande: Tapicería de asientos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        </div>
+        <div class="g-info"><span class="g-tag">Vehículos</span><h3>Tapicería de asientos</h3><p>Antes (izquierda) y después (derecha)</p></div>
+      </article>
+      <article class="g-card wide" data-cat="calzado" style="--ar:1312/1199">
+        <div class="g-media g-open" data-img="images/tenis-antes-despues.webp" data-title="Tenis como nuevos">
+          <img src="images/tenis-antes-despues.webp" alt="Tenis antes y después del lavado" loading="lazy" decoding="async">
+          <button class="g-expand" aria-label="Ver en grande: Tenis como nuevos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        </div>
+        <div class="g-info"><span class="g-tag">Calzado</span><h3>Tenis como nuevos</h3><p>Antes y después</p></div>
+      </article>
+      <article class="g-card wide" data-cat="vehiculos" style="--ar:1312/1199">
+        <div class="g-media">
+          <div class="compare compare--card">
+            <img class="compare-layer layer-clean" src="images/tapiceria-despues.webp" alt="Interior del carro después de la limpieza" loading="lazy" decoding="async">
+            <div class="compare-layer layer-dirty" aria-hidden="true">
+              <img src="images/tapiceria-antes.webp" alt="Interior del carro antes de la limpieza" loading="lazy" decoding="async">
+            </div>
+            <span class="compare-label label-left">Antes</span>
+            <span class="compare-label label-right">Después</span>
+            <div class="compare-handle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
+            <input type="range" min="0" max="100" value="50" class="compare-range" aria-label="Deslizar para comparar la tapicería antes y después">
+          </div>
+        </div>
+        <div class="g-info"><span class="g-tag">Vehículos</span><h3>Tapicería interior</h3><p>Desliza para comparar</p></div>
+      </article>
+
     </div>
   </div>
 </section>
+
+<dialog id="lightbox" class="lightbox" aria-label="Video ampliado">
+  <button class="lb-close" aria-label="Cerrar" id="lbClose">&times;</button>
+  <video id="lbVideo" muted loop playsinline controls></video>
+  <img id="lbImg" alt="">
+  <p id="lbTitle" class="lb-title"></p>
+</dialog>
 
 <!-- ===== CONTACT ===== -->
 <section class="contact" id="contacto">

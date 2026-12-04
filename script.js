@@ -1,60 +1,79 @@
-// ===== Before / after compare slider =====
-const range = document.getElementById('compareRange');
-const dirty = document.getElementById('dirtyLayer');
-const handle = document.getElementById('handle');
-function updateCompare(){
-  const v = range.value;
-  dirty.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
-  handle.style.left = v + '%';
-}
-if (range) {
-  range.addEventListener('input', updateCompare);
-  updateCompare();
-}
-
-// ===== Hero before/after videos: load + play only when visible =====
-const videoBefore = document.getElementById('videoBefore');
-const videoAfter = document.getElementById('videoAfter');
-const compareBox = document.getElementById('compareBox');
-if (videoBefore && videoAfter && compareBox) {
-  let heroVideosStarted = false;
-  const startHeroVideos = () => {
-    if (heroVideosStarted) return;
-    heroVideosStarted = true;
-    Promise.all([videoBefore.play(), videoAfter.play()]).catch(() => {});
-  };
-  const heroObserver = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { startHeroVideos(); heroObserver.disconnect(); }
+// ===== Videos: cargar bajo demanda y reproducir solo cuando son visibles (sin sonido) =====
+function ensureSrc(v){ if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src; }
+const playObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    const vids = e.target.matches('video') ? [e.target] : e.target.querySelectorAll('video');
+    vids.forEach(v => {
+      if (e.isIntersecting) { ensureSrc(v); v.muted = true; v.play().catch(() => {}); }
+      else { v.pause(); }
     });
-  }, { threshold: 0.25 });
-  heroObserver.observe(compareBox);
-
-  // Keep both clips roughly in sync (two independent decoders can drift)
-  videoBefore.addEventListener('timeupdate', () => {
-    if (Math.abs(videoBefore.currentTime - videoAfter.currentTime) > 0.3) {
-      videoAfter.currentTime = videoBefore.currentTime;
-    }
   });
-}
+}, { threshold: 0.35 });
 
-// ===== Gallery: tap-to-play videos, only fetched on demand =====
-document.querySelectorAll('.gallery-video').forEach(video => {
-  const item = video.closest('.video-item');
-  const btn = item.querySelector('.play-badge');
-  btn.addEventListener('click', () => {
-    if (!video.src) { video.src = video.getAttribute('data-src'); }
-    if (video.paused) {
-      video.play();
-      item.classList.add('is-playing');
-    } else {
-      video.pause();
-      item.classList.remove('is-playing');
-    }
-  });
-  video.addEventListener('click', () => btn.click());
-  video.addEventListener('ended', () => item.classList.remove('is-playing'));
+// ===== Deslizador antes / después (portada y galería) =====
+document.querySelectorAll('.compare').forEach(box => {
+  const range = box.querySelector('.compare-range');
+  const dirty = box.querySelector('.layer-dirty');
+  const handle = box.querySelector('.compare-handle');
+  const vids = box.querySelectorAll('video');
+  const update = () => {
+    const v = range.value;
+    dirty.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+    handle.style.left = v + '%';
+  };
+  range.addEventListener('input', update);
+  update();
+  // mantener ambos clips sincronizados
+  if (vids.length === 2) {
+    const [a, b] = [box.querySelector('.layer-dirty video'), box.querySelector('.layer-clean')];
+    a.addEventListener('timeupdate', () => {
+      if (Math.abs(a.currentTime - b.currentTime) > 0.3) b.currentTime = a.currentTime;
+    });
+  }
+  playObserver.observe(box);
 });
+
+// ===== Galería: filtros por servicio =====
+const gFilters = document.querySelectorAll('.g-filter');
+const gCards = document.querySelectorAll('.g-card');
+gFilters.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    gFilters.forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn); });
+    gCards.forEach(card => {
+      const show = f === 'all' || card.dataset.cat === f;
+      card.classList.toggle('is-hidden', !show);
+      if (show) { card.style.animation = 'none'; card.offsetHeight; card.style.animation = ''; }
+    });
+  });
+});
+document.querySelectorAll('.g-media video[data-autoplay]').forEach(v => playObserver.observe(v));
+
+// ===== Galería: ver video en grande =====
+const lb = document.getElementById('lightbox');
+const lbVideo = document.getElementById('lbVideo');
+const lbTitle = document.getElementById('lbTitle');
+const lbImg = document.getElementById('lbImg');
+if (lb) {
+  document.querySelectorAll('.g-open').forEach(el => {
+    el.addEventListener('click', () => {
+      lbTitle.textContent = el.dataset.title || '';
+      if (el.dataset.img) {
+        lb.classList.add('is-img');
+        lbImg.src = el.dataset.img; lbImg.alt = el.dataset.title || '';
+      } else {
+        lb.classList.remove('is-img');
+        lbVideo.src = el.dataset.full;
+      }
+      lb.showModal();
+      if (!el.dataset.img) lbVideo.play().catch(() => {});
+    });
+  });
+  const closeLb = () => { lbVideo.pause(); lb.close(); };
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+  lb.addEventListener('close', () => { lbVideo.pause(); lbVideo.removeAttribute('src'); lbVideo.load(); });
+}
 
 // ===== Mobile menu =====
 const burger = document.querySelector('.burger');
@@ -99,6 +118,6 @@ if (quoteForm) {
     const service = document.getElementById('fservice').value;
     const msg = document.getElementById('fmsg').value;
     const text = encodeURIComponent(`Hola TodoLimpio, soy ${name} (tel: ${phone}). Quiero cotizar: ${service}. ${msg}`);
-    window.open(`https://api.whatsapp.com/send?phone=573133464644&text=${text}`, '_blank');
+    window.open(`https://api.whatsapp.com/send?phone=573124616752&text=${text}`, '_blank');
   });
 }
